@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: leave-ease-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: leaveease
+      POSTGRES_USER: leaveease_user
+      POSTGRES_PASSWORD: leaveease_dev_password
+    ports:
+      - "5434:5432"
+    volumes:
+      - leaveease_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leaveease_user -d leaveease"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  leaveease_postgres_data:

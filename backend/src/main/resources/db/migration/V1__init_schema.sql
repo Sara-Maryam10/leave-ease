@@ -1,0 +1,1 @@
+-- Initial LeaveEase database migration.
