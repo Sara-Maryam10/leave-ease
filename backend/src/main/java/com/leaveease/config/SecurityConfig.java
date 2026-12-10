@@ -57,16 +57,20 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(List.of(
+        configuration.setAllowedOriginPatterns(List.of(
                 "http://localhost:5173",
-                "https://leave-ease-lovat.vercel.app"
+                "https://leave-ease-lovat.vercel.app",
+                "https://leave-ease-*.vercel.app"
         ));
+
         configuration.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
         );
+
         configuration.setAllowedHeaders(
                 List.of("Authorization", "Content-Type")
         );
+
         configuration.setAllowCredentials(false);
         configuration.setMaxAge(3600L);
 
